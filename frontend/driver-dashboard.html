@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAMPUS RIDE - Driver Console Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="assets/campus-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="phone-container">
+    <div id="driverDashboard" class="view-screen active" style="padding-bottom: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="font-size: 18px; font-weight: 700;">Driver Console Dashboard</h2>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button onclick="window.location.href='profile.html'" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 11px; font-weight: 700;"><i class="fa-solid fa-user"></i> Profile</button>
+          <button onclick="logoutAndClearSession()" style="background: none; border: none; color: var(--accent-red); cursor: pointer; font-size: 12px; font-weight: 700;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
+
+      <!-- Driver Sub Navigation -->
+      <div style="display: flex; background: rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 16px; padding: 4px;">
+        <button id="driverTabBtnTrip" onclick="switchDriverTab('trip')" style="flex: 1; padding: 10px; background: var(--primary-blue); border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; font-size: 11px;">Live Trip</button>
+        <button id="driverTabBtnStudents" onclick="switchDriverTab('students')" style="flex: 1; padding: 10px; background: transparent; border: none; color: rgba(255,255,255,0.6); font-weight: bold; cursor: pointer; font-size: 11px;">Students List</button>
+        <button id="driverTabBtnAlerts" onclick="switchDriverTab('alerts')" style="flex: 1; padding: 10px; background: transparent; border: none; color: rgba(255,255,255,0.6); font-weight: bold; cursor: pointer; font-size: 11px;">Alerts (<span id="absentBadgeCount">0</span>)</button>
+      </div>
+
+      <!-- Tab 1: Live Trip -->
+      <div id="driverViewTrip" class="driver-subview">
+        <div class="glass-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+            <div>
+              <h3 id="driverGreeting" style="font-size: 16px; font-weight: 700;">Driver</h3>
+              <p id="driverSubGreeting" style="font-size: 11px; color: #94a3b8;">Assigned: Loading...</p>
+            </div>
+            <span id="driverTripBadge" class="status-badge">STANDBY</span>
+          </div>
+
+          <div style="display: flex; gap: 8px; margin-top: 14px;">
+            <button id="driverBroadcastBtn" class="action-btn" style="flex: 2; background: linear-gradient(135deg, #10b981, #059669);" onclick="toggleDriverBroadcast()">
+              <i class="fa-solid fa-satellite-dish"></i> START TRIP (GPS ON)
+            </button>
+            <button id="driverEndTripBtn" class="action-btn" style="flex: 1; background: rgba(239,68,68,0.8);" onclick="endDriverTrip()">
+              <i class="fa-solid fa-stop"></i> END TRIP
+            </button>
+          </div>
+
+          <!-- Clear Demo GPS Mode Option if Device GPS unavailable -->
+          <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #94a3b8;">
+            <span id="gpsModeInfo">GPS shares real device location after permission.</span>
+            <button type="button" id="demoGpsToggleBtn" class="mini-pill-btn amber" onclick="toggleDemoGpsMode()">
+              DEMO GPS MODE
+            </button>
+          </div>
+
+          <button class="action-btn" style="width: 100%; margin-top: 10px; background: rgba(239,68,68,0.2); border: 1px solid #ef4444; color: #ef4444;" onclick="openModal('sosModal')">
+            <i class="fa-solid fa-triangle-exclamation"></i> TRIGGER DRIVER EMERGENCY SOS
+          </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+          <div class="glass-card" style="text-align: center; margin-bottom: 0;">
+            <i class="fa-solid fa-users" style="font-size: 24px; color: var(--sky-blue);"></i>
+            <h2 id="driverPassengerCount" style="font-size: 22px; font-weight: 800; margin-top: 4px;">0 / 45</h2>
+            <span style="font-size: 11px; color: #94a3b8;">Passenger Count</span>
+          </div>
+          <div class="glass-card" style="text-align: center; margin-bottom: 0;">
+            <i class="fa-solid fa-signal" style="font-size: 24px; color: var(--accent-green);"></i>
+            <h2 style="font-size: 15px; font-weight: 800; margin-top: 8px; color: var(--accent-amber);" id="driverGpsStatus">OFFLINE</h2>
+            <span id="driverGpsSourceSub" style="font-size: 10px; color: #94a3b8;">GPS Sharing</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+          <button class="action-btn" onclick="openQrScannerModal()" style="flex: 1;">
+            <i class="fa-solid fa-qrcode"></i> SCAN QR PASS
+          </button>
+          <button class="action-btn" onclick="openDriverMapModal()" style="flex: 1; background: rgba(15,98,254,0.3); border: 1px solid var(--primary-blue);">
+            <i class="fa-solid fa-map"></i> ROUTE MAP
+          </button>
+        </div>
+
+        <!-- Quick Live Coordinate Telemetry -->
+        <div class="glass-card" style="padding: 12px;">
+          <div style="display: flex; justify-content: space-between; font-size: 11px;">
+            <span style="color: #94a3b8;">Last Coordinates:</span>
+            <strong id="driverCoordsText" style="color: var(--sky-blue);">-- , --</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Students List -->
+      <div id="driverViewStudents" class="driver-subview" style="display: none;">
+        <h3 id="driverRosterTitle" style="font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--sky-blue);">
+          <i class="fa-solid fa-list-check"></i> Assigned Student Roster
+        </h3>
+        <div class="glass-card" id="driverRosterList">
+          <div style="font-size: 12px; color: #94a3b8;">Loading student roster...</div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Absentees / Alerts -->
+      <div id="driverViewAlerts" class="driver-subview" style="display: none;">
+        <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--accent-amber);">
+          <i class="fa-solid fa-bell"></i> Students Not Coming Today
+        </h3>
+        <p style="font-size: 11px; color: #94a3b8; margin-bottom: 12px;">Real-time notifications sent by students along with their stop details.</p>
+        <div class="glass-card" id="driverAbsenteesList">
+          <div style="font-size: 12px; color: #94a3b8;">No absence alerts right now.</div>
+        </div>
+
+        <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--sky-blue);">
+          <i class="fa-solid fa-bullhorn"></i> Campus Broadcasts &amp; Dispatch Alerts
+        </h3>
+        <div class="glass-card" id="driverBroadcastList">
+          <div style="font-size: 12px; color: #94a3b8;">Loading alerts...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR Scanner & Verification Modal -->
+    <div id="qrScannerModal" class="modal">
+      <div class="modal-content" style="text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="font-size: 17px; font-weight: 700; color: var(--sky-blue);"><i class="fa-solid fa-qrcode"></i> Verify Student QR Pass</h3>
+          <button onclick="closeQrScannerModal()" style="background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer;">&times;</button>
+        </div>
+
+        <div id="cameraPreviewWrap" style="display: none; margin-bottom: 12px;">
+          <video id="qrVideo" autoplay playsinline style="width: 100%; border-radius: 14px; border: 1px solid var(--sky-blue); max-height: 200px; object-fit: cover;"></video>
+        </div>
+
+        <button id="startCameraBtn" type="button" class="action-btn" style="margin-bottom: 12px; background: rgba(15,98,254,0.25); border: 1px solid var(--sky-blue);" onclick="startCameraScanner()">
+          <i class="fa-solid fa-camera"></i> OPEN CAMERA QR SCANNER
+        </button>
+
+        <form onsubmit="verifyPassManually(event)">
+          <label class="field-label">PASS CODE / QR TOKEN / STUDENT PRN</label>
+          <input type="text" id="qrTokenInput" class="input-field" placeholder="e.g. CAMPUSRIDE_SHRAVANI_PRN20248901 or PRN20248901" autocomplete="off" required>
+          <button id="verifyQrBtn" type="submit" class="action-btn" style="background: var(--accent-green);">
+            <i class="fa-solid fa-shield-check"></i> VERIFY &amp; MARK ONBOARD
+          </button>
+        </form>
+
+        <div id="qrVerifyResultBox" class="glass-card" style="display: none; margin-top: 12px; margin-bottom: 0; padding: 12px;"></div>
+      </div>
+    </div>
+
+    <!-- Driver Route Map Modal -->
+    <div id="driverMapModal" class="modal">
+      <div class="modal-content" style="text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--sky-blue);"><i class="fa-solid fa-route"></i> Assigned Route Map</h3>
+          <button onclick="closeModal('driverMapModal')" style="background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer;">&times;</button>
+        </div>
+        <div id="driverMapContainer" class="interactive-map" style="height: 300px;"></div>
+        <button class="action-btn" onclick="openGoogleMapsNative(driverData?.currentLatitude, driverData?.currentLongitude)">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN IN GOOGLE MAPS APP
+        </button>
+      </div>
+    </div>
+
+    <!-- SOS Modal -->
+    <div id="sosModal" class="modal">
+      <div class="modal-content">
+        <i class="fa-solid fa-triangle-exclamation" style="font-size: 42px; color: var(--accent-red); margin-bottom: 10px;"></i>
+        <h3 style="font-size: 20px; font-weight: 700; color: var(--accent-red);">DRIVER EMERGENCY SOS</h3>
+        <p style="font-size: 12px; color: #94a3b8; margin-bottom: 16px;">Broadcast immediate emergency alert to Campus Command Center &amp; Security?</p>
+        <button id="driverSosBtn" class="action-btn" style="background: var(--accent-red); margin-bottom: 10px;" onclick="sendDriverSos()">
+          <i class="fa-solid fa-tower-broadcast"></i> BROADCAST SOS ALERT
+        </button>
+        <button class="action-btn" style="background: rgba(239,68,68,0.2); border: 1px solid var(--accent-red); margin-bottom: 10px;" onclick="window.location.href='tel:+919876543210'">
+          <i class="fa-solid fa-phone"></i> CALL CAMPUS SECURITY NOW
+        </button>
+        <button class="action-btn" style="background: transparent; border: 1px solid rgba(255,255,255,0.3);" onclick="closeModal('sosModal')">
+          CANCEL ALERT
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/driver.js"></script>
+</body>
+</html>

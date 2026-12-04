@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAMPUS RIDE - Smart Campus Transportation &amp; Live Location</title>
+  <link rel="icon" type="image/svg+xml" href="assets/campus-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="phone-container">
+
+    <!-- 1. Animated Splash Screen -->
+    <div id="splashScreen" class="view-screen active" style="align-items: center; justify-content: center; text-align: center;">
+      <div style="width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 0 35px rgba(0,180,216,0.6); animation: logoPulse 2s infinite ease-in-out;">
+        <i class="fa-solid fa-bus-simple" style="font-size: 48px; color: white;"></i>
+      </div>
+      <h1 style="font-size: 34px; font-weight: 800; letter-spacing: 1.5px; color: white;">CAMPUS RIDE</h1>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 6px;">Smart Campus Transportation &amp; Live Location</p>
+      <div style="margin-top: 40px; width: 28px; height: 28px; border: 3px solid white; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+    </div>
+
+    <!-- 2. Unified Login Screen -->
+    <div id="roleScreen" class="view-screen">
+      <div style="text-align: center; margin-top: 10px; margin-bottom: 20px;">
+        <div id="loginRoleBadge" style="display: inline-block; background: rgba(15, 98, 254, 0.2); border: 1px solid var(--sky-blue); color: var(--sky-blue); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 10px;">
+          <i class="fa-solid fa-user-graduate"></i> STUDENT PORTAL
+        </div>
+        <h2 id="loginRoleTitle" style="font-size: 24px; font-weight: 800; margin-top: 6px;">Student Login</h2>
+        <p id="loginRoleSub" style="font-size: 12px; color: #94a3b8;">Enter your institutional email &amp; password.</p>
+      </div>
+
+      <div class="glass-card" style="padding: 20px;">
+        <!-- Role Tabs -->
+        <div style="display: flex; background: rgba(255,255,255,0.1); border-radius: 12px; margin-bottom: 20px; padding: 4px;">
+          <button id="tabSTUDENT" type="button" onclick="selectRoleTab('STUDENT')" style="flex: 1; padding: 10px; background: var(--primary-blue); border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer;">Student</button>
+          <button id="tabDRIVER" type="button" onclick="selectRoleTab('DRIVER')" style="flex: 1; padding: 10px; background: transparent; border: none; color: rgba(255,255,255,0.6); font-weight: bold; cursor: pointer;">Driver</button>
+          <button id="tabADMIN" type="button" onclick="selectRoleTab('ADMIN')" style="flex: 1; padding: 10px; background: transparent; border: none; color: rgba(255,255,255,0.6); font-weight: bold; cursor: pointer;">Admin</button>
+        </div>
+
+        <div id="loginAlert" class="form-alert"></div>
+
+        <form id="loginForm" onsubmit="attemptUnifiedLogin(event)">
+          <div style="position: relative; margin-bottom: 12px;">
+            <i class="fa-solid fa-envelope" style="position: absolute; left: 12px; top: 14px; color: rgba(255,255,255,0.5);"></i>
+            <input type="text" id="loginEmail" class="input-field" style="padding-left: 36px; margin-bottom: 0;" placeholder="Student Email (e.g., shravani@campus.edu)" autocomplete="username" required>
+          </div>
+
+          <div style="position: relative; margin-bottom: 12px;">
+            <i class="fa-solid fa-lock" style="position: absolute; left: 12px; top: 14px; color: rgba(255,255,255,0.5);"></i>
+            <input type="password" id="loginPassword" class="input-field" style="padding-left: 36px; padding-right: 36px; margin-bottom: 0;" placeholder="Password" autocomplete="current-password" required>
+            <i id="loginPwdEye" class="fa-solid fa-eye" style="position: absolute; right: 12px; top: 14px; color: rgba(255,255,255,0.5); cursor: pointer;" onclick="togglePasswordVisibility('loginPassword', this)"></i>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 11px;">
+            <label style="display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.7); cursor: pointer;">
+              <input type="checkbox" id="rememberMeCheck" style="accent-color: var(--primary-blue);"> Remember Me
+            </label>
+            <a href="#" style="color: var(--sky-blue); text-decoration: none; font-weight: bold;" onclick="openForgotModal(event)">Forgot Password?</a>
+          </div>
+
+          <button id="loginSubmitBtn" type="submit" class="action-btn" style="width: 100%; margin-bottom: 12px;">
+            Sign In
+          </button>
+        </form>
+
+        <button id="googleSignInBtn" type="button" class="action-btn" style="width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; display: none; align-items: center; justify-content: center; gap: 8px;" onclick="handleGoogleSignIn()">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" width="16">
+          Sign In with Google
+        </button>
+
+        <div style="text-align: center; margin-top: 16px; font-size: 12px; color: rgba(255,255,255,0.7);">
+          Don't have an account? <a href="#" style="color: var(--sky-blue); font-weight: bold; text-decoration: none;" onclick="openRegister(currentLoginRole, event)">Create Account</a>
+        </div>
+      </div>
+
+      <!-- Sample Demo Credentials Helper Box -->
+      <div class="glass-card" style="padding: 12px 14px; border: 1px dashed rgba(56,189,248,0.35); background: rgba(15, 98, 254, 0.08);">
+        <div style="font-size: 10px; font-weight: 700; color: var(--sky-blue); margin-bottom: 6px;">
+          <i class="fa-solid fa-flask"></i> SAMPLE DEMO ACCOUNTS (Click to fill)
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button type="button" class="mini-pill-btn blue" onclick="fillDemoCredentials('STUDENT')">Student Demo</button>
+          <button type="button" class="mini-pill-btn amber" onclick="fillDemoCredentials('DRIVER')">Driver Demo</button>
+          <button type="button" class="mini-pill-btn green" onclick="fillDemoCredentials('ADMIN')">Admin Demo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Dynamic Role-Based Registration Screen -->
+    <div id="registerScreen" class="view-screen">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+        <button type="button" onclick="showAuthScreen('roleScreen')" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h2 style="font-size: 18px; font-weight: 800;" id="regRoleTitle">Create Student Account</h2>
+        <div style="width: 36px;"></div>
+      </div>
+
+      <!-- Registration Role Tabs -->
+      <div style="display: flex; background: rgba(255,255,255,0.06); border-radius: 14px; padding: 4px; margin-bottom: 18px; border: 1px solid rgba(255,255,255,0.1);">
+        <button id="regTabSTUDENT" type="button" onclick="switchRegRole('STUDENT')" style="flex: 1; padding: 10px 4px; background: var(--primary-blue); border: none; border-radius: 10px; color: white; font-weight: 700; cursor: pointer; font-size: 11px;">
+          <i class="fa-solid fa-user-graduate"></i> Student
+        </button>
+        <button id="regTabDRIVER" type="button" onclick="switchRegRole('DRIVER')" style="flex: 1; padding: 10px 4px; background: transparent; border: none; border-radius: 10px; color: rgba(255,255,255,0.6); font-weight: 700; cursor: pointer; font-size: 11px;">
+          <i class="fa-solid fa-id-card"></i> Driver
+        </button>
+        <button id="regTabADMIN" type="button" onclick="switchRegRole('ADMIN')" style="flex: 1; padding: 10px 4px; background: transparent; border: none; border-radius: 10px; color: rgba(255,255,255,0.6); font-weight: 700; cursor: pointer; font-size: 11px;">
+          <i class="fa-solid fa-shield-halved"></i> Admin
+        </button>
+      </div>
+
+      <div class="glass-card" style="padding: 20px;">
+        <div id="regRoleBanner" style="background: rgba(15, 98, 254, 0.15); border: 1px solid var(--sky-blue); color: var(--sky-blue); padding: 8px 12px; border-radius: 12px; font-size: 11px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-circle-info"></i>
+          <span id="regRoleBannerText">Registering as Student. Requires institutional college email.</span>
+        </div>
+
+        <div id="registerAlert" class="form-alert"></div>
+
+        <form id="registerForm" onsubmit="submitRegistration(event)">
+          <div style="margin-bottom: 12px;">
+            <label class="field-label">FULL NAME <span style="color: #ef4444;">*</span></label>
+            <input type="text" id="regName" class="input-field" placeholder="e.g. Shravani" required>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label id="regEmailLabel" class="field-label">STUDENT COLLEGE EMAIL <span style="color: #ef4444;">*</span></label>
+            <input type="email" id="regEmail" class="input-field" placeholder="shravani@campus.edu" required>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label class="field-label">PHONE NUMBER</label>
+            <input type="tel" id="regPhone" class="input-field" placeholder="+91 98765 00112">
+          </div>
+
+          <!-- Student Fields -->
+          <div id="regFieldsSTUDENT" class="reg-role-fields">
+            <div style="margin-bottom: 12px;">
+              <label class="field-label">PRN / ROLL NUMBER <span style="color: #ef4444;">*</span></label>
+              <input type="text" id="regPRN" class="input-field" placeholder="PRN20248901">
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label class="field-label">DEPARTMENT &amp; YEAR <span style="color: #ef4444;">*</span></label>
+              <input type="text" id="regDept" class="input-field" placeholder="Computer Engineering • Third Year">
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label class="field-label">DEFAULT BUS STOP <span style="color: #ef4444;">*</span></label>
+              <select id="regStop" class="input-field">
+                <option value="Shivaji Nagar Gate">Stop 1: Shivaji Nagar Gate</option>
+                <option value="Swargate Chowk">Stop 2: Swargate Chowk</option>
+                <option value="Katraj Chowk">Stop 3: Katraj Chowk</option>
+                <option value="Zeal College Campus">Stop 4: Zeal College Campus</option>
+                <option value="Kothrud Depot">Kothrud Depot (Route B)</option>
+                <option value="Karve Nagar">Karve Nagar (Route B)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Driver Fields -->
+          <div id="regFieldsDRIVER" class="reg-role-fields" style="display: none;">
+            <div style="margin-bottom: 12px;">
+              <label class="field-label">DRIVER BADGE ID / EMPLOYEE CODE <span style="color: #ef4444;">*</span></label>
+              <input type="text" id="regBadge" class="input-field" placeholder="DRV-4091">
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label class="field-label">DRIVING LICENSE NUMBER <span style="color: #ef4444;">*</span></label>
+              <input type="text" id="regLicense" class="input-field" placeholder="MH12-2018-0091">
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label class="field-label">ASSIGNED CAMPUS ROUTE <span style="color: #ef4444;">*</span></label>
+              <select id="regRoute" class="input-field">
+                <option value="Route A (Zeal College Express)">Route A (Zeal College Express - 4 Stops)</option>
+                <option value="Route B (Kothrud Campus Line)">Route B (Kothrud Campus Line - 5 Stops)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Admin Fields -->
+          <div id="regFieldsADMIN" class="reg-role-fields" style="display: none;">
+            <div style="margin-bottom: 12px;">
+              <label class="field-label">ADMIN STAFF CODE <span style="color: #ef4444;">*</span></label>
+              <input type="text" id="regStaffCode" class="input-field" placeholder="ADM-001">
+            </div>
+            <div style="margin-bottom: 12px;">
+              <label class="field-label">ADMIN SECURITY KEY / OTP <span style="color: #ef4444;">*</span></label>
+              <input type="password" id="regAdminKey" class="input-field" placeholder="Enter Campus Admin Authorization Code">
+            </div>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label class="field-label">CREATE PASSWORD <span style="color: #ef4444;">*</span></label>
+            <input type="password" id="regPassword" class="input-field" placeholder="Min 6 characters" required>
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <label class="field-label">CONFIRM PASSWORD <span style="color: #ef4444;">*</span></label>
+            <input type="password" id="regConfirmPassword" class="input-field" placeholder="Re-enter password" required>
+          </div>
+
+          <button id="regSubmitBtn" type="submit" class="action-btn" style="width: 100%; margin-bottom: 12px; background: linear-gradient(135deg, var(--primary-blue), #2563eb); font-weight: 800;">
+            <i class="fa-solid fa-check-circle"></i> CREATE ACCOUNT &amp; SAVE TO DATABASE
+          </button>
+        </form>
+
+        <div style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.7);">
+          Already have an account? <a href="#" style="color: var(--sky-blue); font-weight: bold; text-decoration: none;" onclick="showAuthScreen('roleScreen', event)">Sign In</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+      <div class="modal-content" style="text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <h3 style="font-size: 17px; font-weight: 700; color: var(--sky-blue);"><i class="fa-solid fa-key"></i> Reset Password</h3>
+          <button type="button" onclick="closeModal('forgotPasswordModal')" style="background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer;">&times;</button>
+        </div>
+        <div id="forgotAlert" class="form-alert"></div>
+        <form onsubmit="submitForgotPassword(event)">
+          <label class="field-label">ACCOUNT ROLE</label>
+          <select id="forgotRole" class="input-field">
+            <option value="STUDENT">Student</option>
+            <option value="DRIVER">Driver</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+          <label class="field-label">REGISTERED EMAIL</label>
+          <input type="email" id="forgotEmail" class="input-field" placeholder="shravani@campus.edu" required>
+          <label class="field-label">VERIFICATION CODE (PRN / BADGE ID / STAFF CODE)</label>
+          <input type="text" id="forgotCode" class="input-field" placeholder="e.g. PRN20248901" required>
+          <label class="field-label">NEW PASSWORD (MIN 6 CHARS)</label>
+          <input type="password" id="forgotNewPwd" class="input-field" placeholder="Enter new password" required>
+          <button id="forgotSubmitBtn" type="submit" class="action-btn">UPDATE PASSWORD</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

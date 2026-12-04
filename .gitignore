@@ -1,0 +1,22 @@
+# Build & Maven
+backend/target/
+*.jar
+*.war
+*.class
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Local environment secrets
+.env
+*.env.local

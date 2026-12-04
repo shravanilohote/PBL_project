@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAMPUS RIDE - Profile</title>
+  <link rel="icon" type="image/svg+xml" href="assets/campus-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="phone-container">
+    <div id="profileView" class="view-screen active">
+      <!-- Profile Top Navigation Bar -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <button onclick="navigateBackFromProfile()" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </button>
+        <span id="profileRoleBadge" style="font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 12px; border: 1px solid var(--sky-blue); color: var(--sky-blue); background: rgba(56,189,248,0.15);">STUDENT PORTAL</span>
+      </div>
+
+      <!-- ==========================================
+           STUDENT PROFILE SECTION
+           ========================================== -->
+      <div id="studentProfileSection" class="role-profile-section" style="display: none;">
+        <div class="glass-card" style="text-align: center; background: linear-gradient(145deg, rgba(15,98,254,0.25), rgba(255,255,255,0.04)); border: 1px solid rgba(56,189,248,0.4); padding: 22px 14px; position: relative; overflow: hidden; margin-bottom: 16px;">
+          <div style="position: absolute; top: -30px; right: -30px; width: 100px; height: 100px; background: rgba(56,189,248,0.18); border-radius: 50%; filter: blur(25px);"></div>
+          <div style="position: relative; display: inline-block; margin-bottom: 10px;">
+            <div class="avatar" style="width: 80px; height: 80px; font-size: 32px; margin: 0 auto; box-shadow: 0 0 20px rgba(15,98,254,0.6); border: 2px solid #38bdf8;" id="studentProfileAvatar">S</div>
+            <span style="position: absolute; bottom: 4px; right: 4px; background: #38bdf8; color: white; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; border: 2px solid #0f172a;">
+              <i class="fa-solid fa-user-graduate"></i>
+            </span>
+          </div>
+          <h2 id="studentProfileName" style="font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px;">Student</h2>
+          <p id="studentProfileSub" style="font-size: 12px; color: #38bdf8; font-weight: 600; margin-top: 2px;">PRN: -</p>
+          <p style="font-size: 11px; color: #94a3b8; margin-top: 4px;">Zeal College of Engineering &amp; Research, Pune</p>
+        </div>
+
+        <!-- Digital Bus Pass Card -->
+        <div class="glass-card" style="margin-bottom: 14px; background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(15,23,42,0.6)); border: 1px solid rgba(56,189,248,0.35);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div>
+              <span style="font-size: 10px; font-weight: 800; color: #38bdf8; letter-spacing: 0.5px;">INSTITUTIONAL BUS PASS</span>
+              <h4 style="font-size: 14px; font-weight: 700; color: white; margin: 2px 0 0 0;">Active Campus Transit Pass</h4>
+              <div id="studentPassCode" style="font-size: 10px; color: #cbd5e1; margin-top: 2px;">-</div>
+            </div>
+            <div style="background: white; padding: 4px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="openModal('profileQrModal')">
+              <img id="studentProfileQrImg" src="" alt="QR Code" style="width: 48px; height: 48px;">
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px;">
+            <span>Status: <strong id="studentPassStatus" style="color: #10b981;">VERIFIED &amp; ACTIVE</strong></span>
+            <span>Valid Through: <strong id="studentPassValid" style="color: white;">-</strong></span>
+          </div>
+        </div>
+
+        <!-- Student Attendance & Activity Statistics -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
+          <div class="glass-card" style="text-align: center; padding: 12px 6px; margin-bottom: 0;">
+            <i class="fa-solid fa-chart-line" style="color: #10b981; font-size: 16px; margin-bottom: 4px;"></i>
+            <h3 id="studentStatAttendance" style="font-size: 17px; font-weight: 800; color: #10b981;">0%</h3>
+            <span style="font-size: 10px; color: #94a3b8;">Attendance</span>
+          </div>
+          <div class="glass-card" style="text-align: center; padding: 12px 6px; margin-bottom: 0;">
+            <i class="fa-solid fa-bus-simple" style="color: var(--sky-blue); font-size: 16px; margin-bottom: 4px;"></i>
+            <h3 id="studentStatRides" style="font-size: 17px; font-weight: 800;">0</h3>
+            <span style="font-size: 10px; color: #94a3b8;">Rides Month</span>
+          </div>
+          <div class="glass-card" style="text-align: center; padding: 12px 6px; margin-bottom: 0;">
+            <i class="fa-solid fa-route" style="color: var(--accent-amber); font-size: 16px; margin-bottom: 4px;"></i>
+            <h3 id="studentStatRoute" style="font-size: 17px; font-weight: 800; color: var(--accent-amber);">#04</h3>
+            <span style="font-size: 10px; color: #94a3b8;">Assigned Bus</span>
+          </div>
+        </div>
+
+        <!-- Registered Credentials -->
+        <div class="glass-card" style="margin-bottom: 14px;">
+          <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 10px; color: var(--sky-blue); display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-id-card-clip"></i> Registered Student Credentials
+          </h4>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
+            <span style="color: #94a3b8;">Institutional Email:</span>
+            <span id="studentProfileEmail" style="color: white; font-weight: 600;">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
+            <span style="color: #94a3b8;">Phone Number:</span>
+            <span id="studentProfilePhone" style="color: white; font-weight: 600;">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
+            <span style="color: #94a3b8;">Assigned Bus Route:</span>
+            <span id="studentProfileRoute" style="color: var(--accent-green); font-weight: 700;">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px;">
+            <span style="color: #94a3b8;">Boarding Gate / Stop:</span>
+            <span id="studentProfileStop" style="color: white; font-weight: 600;">-</span>
+          </div>
+        </div>
+
+        <!-- Student Portal Settings -->
+        <div class="glass-card" style="margin-bottom: 16px; padding: 12px;">
+          <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 10px; color: #94a3b8;">Student Portal Settings</h4>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; cursor: pointer;" onclick="openEditProfileModal()">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-user-pen" style="color: var(--sky-blue); font-size: 16px;"></i>
+              <span style="font-size: 13px; font-weight: 600;">Edit Student Details</span>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: #94a3b8; font-size: 12px;"></i>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="toggleStudentNotifications()">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-bell" style="color: var(--accent-green); font-size: 16px;"></i>
+              <span style="font-size: 13px; font-weight: 600;">Bus Alert Notifications</span>
+            </div>
+            <span id="studentNotifBadge" style="background: rgba(16,185,129,0.2); color: var(--accent-green); padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700;">ENABLED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           DRIVER PROFILE SECTION
+           ========================================== -->
+      <div id="driverProfileSection" class="role-profile-section" style="display: none;">
+        <div class="glass-card" style="text-align: center; background: linear-gradient(145deg, rgba(245,158,11,0.25), rgba(255,255,255,0.04)); border: 1px solid rgba(245,158,11,0.4); padding: 22px 14px; position: relative; overflow: hidden; margin-bottom: 16px;">
+          <div style="position: relative; display: inline-block; margin-bottom: 10px;">
+            <div class="avatar" style="width: 80px; height: 80px; font-size: 32px; margin: 0 auto; box-shadow: 0 0 20px rgba(245,158,11,0.6); border: 2px solid var(--accent-amber);" id="driverProfileAvatar">R</div>
+            <span style="position: absolute; bottom: 4px; right: 4px; background: var(--accent-amber); color: #0f172a; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; border: 2px solid #0f172a; font-weight: 800;">
+              <i class="fa-solid fa-bus"></i>
+            </span>
+          </div>
+          <h2 id="driverProfileName" style="font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px;">Driver</h2>
+          <p id="driverProfileSub" style="font-size: 12px; color: var(--accent-amber); font-weight: 600; margin-top: 2px;">Badge: -</p>
+          <p style="font-size: 11px; color: #94a3b8; margin-top: 4px;">Zeal Campus Fleet Operations, Pune</p>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 14px; background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(15,23,42,0.6)); border: 1px solid rgba(245,158,11,0.35);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div>
+              <span style="font-size: 10px; font-weight: 800; color: var(--accent-amber); letter-spacing: 0.5px;">MH-12 COMMERCIAL FLEET</span>
+              <h4 id="driverProfileVehicle" style="font-size: 14px; font-weight: 700; color: white; margin: 2px 0 0 0;">Assigned Bus: -</h4>
+            </div>
+            <span style="background: rgba(16,185,129,0.2); color: #10b981; padding: 4px 8px; border-radius: 8px; font-size: 10px; font-weight: 700;">INSPECTION OK</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px;">
+            <span>Duty Shift: <strong id="driverDutyShift" style="color: white;">07:30 AM – 06:15 PM</strong></span>
+            <span>License Status: <strong style="color: #10b981;">ACTIVE MH-12</strong></span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
+          <div class="glass-card" style="text-align: center; padding: 12px 6px; margin-bottom: 0;">
+            <i class="fa-solid fa-stopwatch" style="color: var(--accent-amber); font-size: 16px; margin-bottom: 4px;"></i>
+            <h3 id="driverStatOnTime" style="font-size: 17px; font-weight: 800; color: var(--accent-amber);">100%</h3>
+            <span style="font-size: 10px; color: #94a3b8;">On-Time Rate</span>
+          </div>
+          <div class="glass-card" style="text-align: center; padding: 12px 6px; margin-bottom: 0;">
+            <i class="fa-solid fa-bus" style="color: var(--sky-blue); font-size: 16px; margin-bottom: 4px;"></i>
+            <h3 id="driverStatTrips" style="font-size: 17px; font-weight: 800;">0</h3>
+            <span style="font-size: 10px; color: #94a3b8;">Total Trips</span>
+          </div>
+          <div class="glass-card" style="text-align: center; padding: 12px 6px; margin-bottom: 0;">
+            <i class="fa-solid fa-shield" style="color: #10b981; font-size: 16px; margin-bottom: 4px;"></i>
+            <h3 id="driverStatHealth" style="font-size: 17px; font-weight: 800; color: #10b981;">GOOD</h3>
+            <span style="font-size: 10px; color: #94a3b8;">Vehicle Health</span>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 14px;">
+          <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 10px; color: var(--accent-amber); display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-id-card-clip"></i> Commercial Driver Credentials
+          </h4>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
+            <span style="color: #94a3b8;">Driver Staff Email:</span>
+            <span id="driverProfileEmail" style="color: white; font-weight: 600;">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
+            <span style="color: #94a3b8;">Emergency Contact No.:</span>
+            <span id="driverProfilePhone" style="color: white; font-weight: 600;">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
+            <span style="color: #94a3b8;">Assigned Fleet Route:</span>
+            <span id="driverProfileRoute" style="color: var(--accent-amber); font-weight: 700;">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px;">
+            <span style="color: #94a3b8;">Duty Depot / Parking Base:</span>
+            <span id="driverProfileStop" style="color: white; font-weight: 600;">-</span>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 16px; padding: 12px;">
+          <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 10px; color: #94a3b8;">Driver Console Settings</h4>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; cursor: pointer;" onclick="openEditProfileModal()">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-user-pen" style="color: var(--accent-amber); font-size: 16px;"></i>
+              <span style="font-size: 13px; font-weight: 600;">Edit Driver &amp; License Info</span>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: #94a3b8; font-size: 12px;"></i>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="openModal('hotlineModal')">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-phone-volume" style="color: #10b981; font-size: 16px;"></i>
+              <span style="font-size: 13px; font-weight: 600;">Fleet Maintenance Hotline</span>
+            </div>
+            <span style="background: rgba(16,185,129,0.2); color: #10b981; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700;">24/7 SUPPORT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           ADMIN PROFILE SECTION
+           ========================================== -->
+      <div id="adminProfileSection" class="role-profile-section" style="display: none;">
+        <div class="glass-card" style="text-align: center; background: linear-gradient(145deg, rgba(16,185,129,0.25), rgba(255,255,255,0.04)); border: 1px solid rgba(16,185,129,0.4); padding: 22px 14px; position: relative; overflow: hidden; margin-bottom: 16px;">
+          <div style="position: relative; display: inline-block; margin-bottom: 10px;">
+            <div class="avatar" style="width: 80px; height: 80px; font-size: 32px; margin: 0 auto; box-shadow: 0 0 20px rgba(16,185,129,0.6); border: 2px solid var(--accent-green);" id="adminProfileAvatar">A</div>
+            <span style="position: absolute; bottom: 4px; right: 4px; background: var(--accent-green); color: white; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; border: 2px solid #0f172a;">
+              <i class="fa-solid fa-shield-halved"></i>
+            </span>
+          </div>
+          <h2 id="adminProfileName" style="font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px;">Admin</h2>
+          <p id="adminProfileSub" style="font-size: 12px; color: var(--accent-green); font-weight: 600; margin-top: 2px;">Staff Code: -</p>
+          <p style="font-size: 11px; color: #94a3b8; margin-top: 4px;">Zeal Campus Transport Directorate, Pune</p>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 14px; background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(15,23,42,0.6)); border: 1px solid rgba(16,185,129,0.35);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div>
+              <span id="adminClearanceBadge" style="font-size: 10px; font-weight: 800; color: #10b981; letter-spacing: 0.5px;">SECURITY CLEARANCE LEVEL 4</span>
+              <h4 style="font-size: 14px; font-weight: 700; color: white; margin: 2px 0 0 0;">Transport Directorate HQ</h4>
+            </div>
+            <span style="background: rgba(16,185,129,0.2); color: #10b981; padding: 4px 8px; border-radius: 8px; font-size: 10px; font-weight: 700;">VERIFIED</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px;">
+            <span>WebSocket Server: <strong style="color: #10b981;">ONLINE</strong></span>
+            <span>MySQL Persistence: <strong style="color: white;">ACTIVE</strong></span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
+          <div class="glass-card" style="text-align: center; padding: 12px 6px; margin-bottom: 0;">
+            <i class="fa-solid fa-users" style="color: var(--accent-green); font-size: 16px; margin-bottom: 4px;"></i>
+            <h3 id="adminStatStudents" style="font-size: 17px; font-weight: 800; color: var(--accent-green);">0</h3>
+            <span style="font-size: 10px; color: #94a3b8;">Students</span>
+          </div>
+          <div class="glass-card" style="text-align: center; padding: 12px 6px; margin-bottom: 0;">
+            <i class="fa-solid fa-bus-simple" style="color: var(--sky-blue); font-size: 16px; margin-bottom: 4px;"></i>
+            <h3 id="adminStatBuses" style="font-size: 17px; font-weight: 800;">0</h3>
+            <span style="font-size: 10px; color: #94a3b8;">Buses</span>
+          </div>
+          <div class="glass-card" style="text-align: center; padding: 12px 6px; margin-bottom: 0;">
+            <i class="fa-solid fa-route" style="color: var(--accent-amber); font-size: 16px; margin-bottom: 4px;"></i>
+            <h3 id="adminStatRoutes" style="font-size: 17px; font-weight: 800; color: var(--accent-amber);">0</h3>
+            <span style="font-size: 10px; color: #94a3b8;">Routes</span>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 14px;">
+          <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 10px; color: var(--accent-green); display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-id-card-clip"></i> Administrator Credentials
+          </h4>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
+            <span style="color: #94a3b8;">Admin Email Address:</span>
+            <span id="adminProfileEmail" style="color: white; font-weight: 600;">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
+            <span style="color: #94a3b8;">Office Helpline No.:</span>
+            <span id="adminProfilePhone" style="color: white; font-weight: 600;">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
+            <span style="color: #94a3b8;">Fleet Governance Scope:</span>
+            <span id="adminProfileRoute" style="color: var(--accent-green); font-weight: 700;">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px;">
+            <span style="color: #94a3b8;">Directorate HQ Office:</span>
+            <span id="adminProfileStop" style="color: white; font-weight: 600;">-</span>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 16px; padding: 12px;">
+          <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 10px; color: #94a3b8;">Directorate Governance Actions</h4>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; cursor: pointer;" onclick="openEditProfileModal()">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-user-pen" style="color: var(--accent-green); font-size: 16px;"></i>
+              <span style="font-size: 13px; font-weight: 600;">Edit Admin Credentials</span>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: #94a3b8; font-size: 12px;"></i>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="exportCsvFromProfile()">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <i class="fa-solid fa-file-export" style="color: var(--sky-blue); font-size: 16px;"></i>
+              <span style="font-size: 13px; font-weight: 600;">Export System Roster (CSV)</span>
+            </div>
+            <span style="background: rgba(56,189,248,0.2); color: var(--sky-blue); padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700;">EXPORT DB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shared Logout & Portal Switch Action -->
+      <button class="action-btn" style="width: 100%; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--accent-red); color: var(--accent-red); font-weight: 700;" onclick="logoutAndClearSession()">
+        <i class="fa-solid fa-right-from-bracket"></i> LOGOUT &amp; SWITCH PORTAL
+      </button>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+      <div class="modal-content" style="text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h3 style="font-size: 18px; font-weight: 700; margin: 0; color: var(--sky-blue);">
+            <i class="fa-solid fa-user-pen"></i> Edit Account Profile
+          </h3>
+          <button onclick="closeModal('editProfileModal')" style="background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 22px;">&times;</button>
+        </div>
+
+        <form onsubmit="saveProfileEdits(event)">
+          <div style="margin-bottom: 10px;">
+            <label class="field-label">FULL NAME *</label>
+            <input type="text" id="editProfileName" class="input-field" required>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <label class="field-label">PHONE NUMBER</label>
+            <input type="text" id="editProfilePhone" class="input-field">
+          </div>
+          <div style="margin-bottom: 10px;">
+            <label id="editCodeLabel" class="field-label">PRN / BADGE ID / STAFF CODE</label>
+            <input type="text" id="editProfileCode" class="input-field">
+          </div>
+          <div style="margin-bottom: 10px;">
+            <label id="editDeptLabel" class="field-label">DEPARTMENT / DESIGNATION</label>
+            <input type="text" id="editProfileDept" class="input-field">
+          </div>
+          <div style="margin-bottom: 10px;">
+            <label id="editRouteLabel" class="field-label">ASSIGNED BUS ROUTE</label>
+            <input type="text" id="editProfileRoute" class="input-field">
+          </div>
+          <div style="margin-bottom: 16px;">
+            <label id="editStopLabel" class="field-label">BOARDING STOP / CAMPUS GATE</label>
+            <input type="text" id="editProfileStop" class="input-field">
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button id="saveProfileBtn" type="submit" class="action-btn" style="flex: 1; background: var(--accent-green);">
+              <i class="fa-solid fa-floppy-disk"></i> SAVE TO DB
+            </button>
+            <button type="button" class="action-btn" style="flex: 1; background: transparent; border: 1px solid rgba(255,255,255,0.2);" onclick="closeModal('editProfileModal')">
+              CANCEL
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Full QR Pass Modal -->
+    <div id="profileQrModal" class="modal">
+      <div class="modal-content">
+        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 12px;">Digital Student Bus Pass</h3>
+        <div style="background: white; padding: 14px; border-radius: 16px; display: inline-block; margin-bottom: 12px;">
+          <img id="profileFullQrImg" src="" alt="QR Code" width="160" height="160">
+        </div>
+        <h4 id="profileFullQrName" style="font-size: 16px; font-weight: 700;">Student</h4>
+        <p id="profileFullQrSub" style="font-size: 11px; color: #94a3b8; margin-bottom: 14px;">PRN: -</p>
+        <button class="action-btn" style="background: var(--accent-green);" onclick="closeModal('profileQrModal')">CLOSE</button>
+      </div>
+    </div>
+
+    <!-- Fleet Hotline Modal -->
+    <div id="hotlineModal" class="modal">
+      <div class="modal-content">
+        <i class="fa-solid fa-phone-volume" style="font-size: 38px; color: var(--accent-green); margin-bottom: 10px;"></i>
+        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Fleet Maintenance Hotline</h3>
+        <p style="font-size: 12px; color: #94a3b8; margin-bottom: 16px;">24/7 Campus Mechanic &amp; Dispatch Support: +91 98765 00001</p>
+        <button class="action-btn" style="background: var(--accent-green); margin-bottom: 10px;" onclick="window.location.href='tel:+919876500001'">
+          <i class="fa-solid fa-phone"></i> CALL FLEET SUPPORT
+        </button>
+        <button class="action-btn" style="background: transparent; border: 1px solid rgba(255,255,255,0.25);" onclick="closeModal('hotlineModal')">CLOSE</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

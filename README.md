@@ -126,6 +126,38 @@ When `SampleDataSeeder` seeds the database (`campusride.seed.enabled=true`), the
 
 ---
 
+## Cloud Deployment Guide (Render + Aiven Free MySQL + GitHub Pages)
+
+GitHub Pages hosts only the static `frontend/`. To run the full Java Spring Boot + MySQL backend in the cloud for free:
+
+### Step 1: Create a Free Cloud MySQL Database (Aiven)
+1. Sign in at **[aiven.io](https://aiven.io/)** and create a **Free MySQL** service.
+2. Once running, copy the **Host**, **Port**, **User** (`avnadmin`), **Password**, and **Database Name** (`defaultdb`).
+3. Build your JDBC URL:
+   ```text
+   jdbc:mysql://<HOST>:<PORT>/defaultdb?sslMode=REQUIRED&serverTimezone=Asia/Kolkata
+   ```
+   *(Spring Boot has `JPA_DDL_AUTO=update` and `CAMPUSRIDE_SEED_ENABLED=true`, so it will create all 11 tables and seed sample demo accounts automatically on startup.)*
+
+### Step 2: Deploy the Spring Boot Backend (Render)
+1. Sign in at **[render.com](https://render.com/)** with your GitHub account.
+2. Click **New + → Blueprint** (or **Web Service**) and select **`shravanilohote/PBL_project`**.
+3. Render automatically reads [`render.yaml`](render.yaml) and [`backend/Dockerfile`](backend/Dockerfile).
+4. Enter the three required MySQL environment variables when prompted:
+   - `DB_URL` = your Aiven JDBC URL above
+   - `DB_USERNAME` = `avnadmin`
+   - `DB_PASSWORD` = your Aiven password
+5. Wait for the build to finish (`healthCheckPath: /api/auth/config` turns green), then copy your live Render URL (e.g., `https://campus-ride-backend.onrender.com`).
+
+### Step 3: Connect GitHub Pages Frontend to Your Cloud Backend
+1. Open [`frontend/js/config.js`](frontend/js/config.js) and set:
+   ```js
+   const DEPLOYED_BACKEND_URL = 'https://your-render-service.onrender.com';
+   ```
+2. Commit and push to `main`. GitHub Actions will redeploy `https://shravanilohote.github.io/PBL_project/`, switching it from Static Demo Mode to your live cloud Spring Boot + MySQL backend.
+
+---
+
 ## Key Features & Integrations
 
 - **Authentication & RBAC:** BCrypt password hashing, JWT Bearer tokens, role-guarded endpoints (`STUDENT`, `DRIVER`, `ADMIN`), Remember Me, Forgot Password, and Google Sign-In gating when OAuth is unconfigured.

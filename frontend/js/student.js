@@ -144,9 +144,6 @@ function renderStudentDashboard() {
       .map((s) => `<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);padding:5px 0;"><span>${s.stopOrder}. ${escapeHtml(s.stopName)}</span><strong>${escapeHtml(s.scheduledTime)}</strong></div>`)
       .join('');
   }
-
-  // Notifications feed
-  renderNotificationsFeed(studentData.recentNotifications || []);
 }
 
 function updateGpsBadge(gpsSource) {
@@ -197,22 +194,6 @@ function updateAttendanceButtonUI(status) {
       boardBtn.disabled = false;
     }
   }
-}
-
-function renderNotificationsFeed(items) {
-  const feed = document.getElementById('studentAlertsFeed');
-  if (!feed) return;
-  const combined = [...studentUiState.transientNotifications, ...(items || [])];
-  if (combined.length === 0) {
-    feed.innerHTML = '<div style="color:#94a3b8;">No recent alerts.</div>';
-    return;
-  }
-  feed.innerHTML = combined.slice(0, 4).map((n) => `
-    <div style="border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:6px;">
-      <strong style="color:white;">${escapeHtml(n.title)}</strong>
-      <div style="color:#94a3b8;font-size:10px;">${escapeHtml(n.message)}</div>
-    </div>
-  `).join('');
 }
 
 async function markNotComingToday() {
@@ -466,20 +447,7 @@ function connectStudentRealtime() {
       '/topic/notifications': (n) => {
         if (n.targetRole === 'ALL' || n.targetRole === 'STUDENT') {
           studentUiState.transientNotifications.unshift(n);
-          renderNotificationsFeed(studentData?.recentNotifications || []);
           showToast(`${n.title}: ${n.message}`, 'info');
-        }
-      }
-    },
-    (connected) => {
-      const pill = document.getElementById('wsStatusPill');
-      if (pill) {
-        if (connected) {
-          pill.style.display = 'inline-flex';
-          pill.className = 'gps-mode-pill real';
-          pill.innerText = '● LIVE SYNC';
-        } else {
-          pill.style.display = 'none';
         }
       }
     }

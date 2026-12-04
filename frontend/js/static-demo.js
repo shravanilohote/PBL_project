@@ -81,23 +81,11 @@
 
   const DEMO_SOS = [];
 
-  function showStaticDemoBannerOnce() {
-    if (window._staticDemoBannerShown) return;
-    window._staticDemoBannerShown = true;
-    setTimeout(() => {
-      if (typeof showToast === 'function') {
-        showToast('Static GitHub Pages Demo Mode active (in-memory sample data).', 'warning', 4500);
-      }
-    }, 300);
-  }
-
   window.handleStaticDemoApi = async function (rawPath, options = {}) {
     const path = rawPath.split('?')[0];
     const method = (options.method || 'GET').toUpperCase();
     const body = options.body ? JSON.parse(options.body) : {};
     const current = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
-
-    if (path !== '/api/auth/config') showStaticDemoBannerOnce();
 
     // Auth endpoints
     if (path === '/api/auth/config') {

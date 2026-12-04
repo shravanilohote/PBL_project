@@ -10,7 +10,7 @@ class CampusSocketClient {
   }
 
   connect(topicHandlers = {}, onStatusChange = null) {
-    if (typeof SockJS === 'undefined' || typeof Stomp === 'undefined') {
+    if (window.CAMPUS_RIDE_CONFIG.IS_STATIC_GITHUB_PAGES || typeof SockJS === 'undefined' || typeof Stomp === 'undefined') {
       if (onStatusChange) onStatusChange(false);
       return;
     }

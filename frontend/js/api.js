@@ -3,8 +3,8 @@
    ========================================================================== */
 
 async function apiFetch(path, options = {}) {
-  if (window.CAMPUS_RIDE_CONFIG.IS_STATIC_GITHUB_PAGES) {
-    throw new Error('GitHub Pages hosts only the static frontend. Deploy backend/ + MySQL and set DEPLOYED_BACKEND_URL in frontend/js/config.js, or run locally at http://localhost:8080.');
+  if (window.CAMPUS_RIDE_CONFIG.IS_STATIC_GITHUB_PAGES && typeof window.handleStaticDemoApi === 'function') {
+    return await window.handleStaticDemoApi(path, options);
   }
   const base = window.CAMPUS_RIDE_CONFIG.API_BASE;
   const token = getAuthToken();
@@ -50,6 +50,9 @@ async function apiFetch(path, options = {}) {
 }
 
 async function downloadProtectedFile(path, filename) {
+  if (window.CAMPUS_RIDE_CONFIG.IS_STATIC_GITHUB_PAGES && typeof window.handleStaticDemoDownload === 'function') {
+    return window.handleStaticDemoDownload(path, filename);
+  }
   const base = window.CAMPUS_RIDE_CONFIG.API_BASE;
   const token = getAuthToken();
   const res = await fetch(`${base}${path}`, {
@@ -70,9 +73,12 @@ async function downloadProtectedFile(path, filename) {
 }
 
 function getQrImageUrl(qrContent, size = 180) {
+  const code = encodeURIComponent(qrContent || 'PASS_INVALID');
+  if (window.CAMPUS_RIDE_CONFIG.IS_STATIC_GITHUB_PAGES) {
+    return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${code}`;
+  }
   const base = window.CAMPUS_RIDE_CONFIG.API_BASE;
   const token = encodeURIComponent(getAuthToken());
-  const code = encodeURIComponent(qrContent || 'PASS_INVALID');
   return `${base}/api/passes/qr?code=${code}&size=${size}&token=${token}`;
 }
 

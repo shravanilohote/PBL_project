@@ -474,8 +474,13 @@ function connectStudentRealtime() {
     (connected) => {
       const pill = document.getElementById('wsStatusPill');
       if (pill) {
-        pill.className = connected ? 'gps-mode-pill real' : 'gps-mode-pill offline';
-        pill.innerText = connected ? '● LIVE SYNC' : '● POLLING';
+        if (connected) {
+          pill.style.display = 'inline-flex';
+          pill.className = 'gps-mode-pill real';
+          pill.innerText = '● LIVE SYNC';
+        } else {
+          pill.style.display = 'none';
+        }
       }
     }
   );

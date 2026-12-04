@@ -75,7 +75,7 @@
   ];
 
   const DEMO_NOTIFICATIONS = [
-    { id: 1, title: 'Static Demo Mode (GitHub Pages)', message: 'Running frontend preview without live Spring Boot/MySQL backend.', type: 'SYSTEM', targetRole: 'ALL' },
+    { id: 1, title: 'Bus #04 Near Stop', message: 'Bus #04 is 500 meters (2 mins) from Shivaji Nagar Gate. Please be ready.', type: 'ARRIVAL', targetRole: 'STUDENT' },
     { id: 2, title: 'Morning Fleet Active', message: 'All Pune campus routes operating smoothly with clear visibility.', type: 'BROADCAST', targetRole: 'ALL' }
   ];
 
